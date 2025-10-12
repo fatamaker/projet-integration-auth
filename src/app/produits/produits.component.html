@@ -4,19 +4,21 @@
                <table class="table table-striped">
                  <thead>
                     <tr>
-                        <th>Liste de Produits</th>
+                        <th>Liste de Formations</th>
                     </tr>
                 </thead>
-          <tr> <th>Id</th><th>Nom</th> <th>Prix</th>  <th>Date Création</th> </tr>
+          <tr> <th>Id</th><th>Nom</th> <th>Prix</th>  <th>Date de debut</th> <th>Date de fin</th> <th>mode Formation</th></tr>
                
-                @for (produit of produits; track produit)
+                @for (produit of formations; track produit)
                 {
                 <tbody>
                      <tr >
-                            <td>{{produit.idProduit}}</td>
-                            <td>{{produit.nomProduit}}</td>
-                            <td>{{produit.prixProduit}}</td>
-                            <td>{{produit.dateCreation | date:'dd/MM/yyyy'}}</td>
+                            <td>{{produit.idFormation}}</td>
+                            <td>{{produit.nomFormation}}</td>
+                            <td>{{produit.prixFormation}}</td>
+                            <td>{{produit.datedebut | date:'dd/MM/yyyy'}}</td>
+                            <td>{{produit.datefin | date:'dd/MM/yyyy'}}</td>
+                            <td>{{produit.modeFormation}}</td> 
                           </tr>                                    
                 </tbody>
                 }

@@ -1,7 +1,9 @@
+import { Formation } from './../model/formation.model';
 import { Component, OnInit } from '@angular/core';
-import { Produit } from '../model/produit.model';
-import { ProduitService } from '../services/produit.service';
+
 import { CommonModule } from '@angular/common';
+
+import { FormationService } from '../services/produit.service';
 
 @Component({
   selector: 'app-produits',
@@ -11,9 +13,9 @@ import { CommonModule } from '@angular/common';
 })
 export class ProduitsComponent implements OnInit {
 
-     produits! : Produit[]; //un tableau de Produit
+     formations! : Formation[]; //un tableau de Produit
      
-     constructor(private produitService: ProduitService ) {
+     constructor(private formationtService: FormationService ) {
       
       }
    
@@ -24,9 +26,9 @@ export class ProduitsComponent implements OnInit {
       }
     
       chargerProduits(){
-        this.produitService.listeProduit().subscribe(prods => {
+        this.formationtService.listeFormation().subscribe(prods => {
           console.log(prods);
-          this.produits = prods;
+          this.formations = prods;
           });
       }
    
